@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import { Carrois_Gothic, Geist_Mono, Kumbh_Sans } from 'next/font/google';
+import { Anek_Tamil, Carrois_Gothic, Geist_Mono, Kumbh_Sans } from 'next/font/google';
 import Footer from '../components/layout/Footer';
 import SmoothScroll from '../components/layout/SmoothScroll';
 import { ThemeProvider } from '../components/layout/ThemeProvider';
@@ -29,7 +29,16 @@ const geistMono = Geist_Mono({
   display: 'swap',
 });
 
-const fontVars = `${kumbhSans.variable} ${carroisGothic.variable} ${geistMono.variable}`;
+// Tamil: Anek Tamil, a clean modern Tamil face that sits well beside Kumbh Sans.
+// It's a fallback in every stack, so any Tamil text on the site uses it.
+const anekTamil = Anek_Tamil({
+  subsets: ['tamil'],
+  weight: ['400', '500', '600'],
+  variable: '--ff-tamil',
+  display: 'swap',
+});
+
+const fontVars = `${kumbhSans.variable} ${carroisGothic.variable} ${geistMono.variable} ${anekTamil.variable}`;
 
 export const viewport: Viewport = {
   themeColor: '#FFFFFF',

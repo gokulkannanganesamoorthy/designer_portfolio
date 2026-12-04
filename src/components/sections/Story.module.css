@@ -250,6 +250,36 @@
   display: none;
 }
 
+/* A thin track that fills as you read, with a soft head leading the way */
+.track {
+  position: relative;
+  height: 2px;
+  margin: 0 0 16px;
+  border-radius: 2px;
+  background: var(--fg-muted);
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--fg);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+}
+
+.trackHead {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--p, 0) * 100%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--fg);
+  translate: -50% -50%;
+  box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--fg-muted);
+}
+
 .stops {
   list-style: none;
   margin: 0;

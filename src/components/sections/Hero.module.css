@@ -424,3 +424,53 @@
     height: 0.7rem;
   }
 }
+
+/* ─── "Go" ↔ கோ: the first syllable turns over like a drum ─── */
+.flip {
+  display: inline-grid;
+  /* Both spellings sit on the same baseline as "kul Makes" */
+  align-items: baseline;
+  vertical-align: baseline;
+  grid-template-columns: max-content;
+  perspective: 3em;
+  margin-right: 0.01em;
+  transition: width 0.55s var(--ease-expo);
+}
+
+.flipFront,
+.flipBack {
+  grid-area: 1 / 1;
+  justify-self: start;
+  display: inline-block;
+  white-space: nowrap;
+  backface-visibility: hidden;
+  transform-origin: 50% 50% -0.5em;
+  transition: transform 0.9s var(--ease-expo), opacity 0.5s ease;
+}
+
+.flipBack {
+  justify-self: start;
+  font-family: var(--ff-tamil), var(--font-display);
+  font-weight: 500;
+  letter-spacing: 0;
+  transform: rotateX(-90deg);
+  opacity: 0;
+}
+
+.flipped .flipFront {
+  transform: rotateX(90deg);
+  opacity: 0;
+}
+
+.flipped .flipBack {
+  transform: none;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipFront,
+  .flipBack {
+    transform: none !important;
+    transition: opacity 0.3s ease;
+  }
+}

@@ -41,10 +41,22 @@ export const clientSectors: Record<string, string> = {
   TAT: 'Mobility',
 };
 
+// A Tamil word over each section title. Hovering shows the meaning.
+export const tamilTitles = {
+  about: { word: 'கோகுலின் கதை', meaning: 'My story' },
+  capabilities: { word: 'கோகுலின் திறமைகள்', meaning: 'Services' },
+  work: { word: 'கலைப்படைப்புகள்', meaning: 'Creations' },
+  clients: { word: 'நுகர்வோர்', meaning: 'Partners' },
+  contact: { word: 'வணக்கம்', meaning: 'Hello' },
+};
+
+// The hero title: this part of the name turns into Tamil and back.
+export const heroTamil = { latin: 'Go', tamil: 'கோ' };
+
 // Everything the About section says, apart from the chapters below.
 export const about = {
   title: 'About me',
-  tagline: ['Five years,', 'six chapters.'],
+  tagline: ['Five years,', 'one canvas.'],
   chapterWord: 'Chapter',
   // The button at the end of the last chapter. {name} becomes your first name.
   cta: 'Write the next chapter with {name}',
@@ -59,59 +71,45 @@ export type Chapter = {
   tags: string[];
   // The checkpoint icon on the timeline.
   icon: 'pen' | 'code' | 'shop' | 'browser' | 'mic' | 'compass';
-  quote?: { text: string; meaning: string };
+  quote?: { text: string; sound?: string; meaning: string };
 };
 
 export const story: Chapter[] = [
   {
-    title: 'The shortcut',
+    title: 'A blank frame',
     when: '2021',
     quote: {
-      text: 'Nogaama nongu thinnanum.',
+      text: 'நோகாம நொங்கு திங்கணும்',
+      // How it sounds, for people who don't read Tamil.
+      sound: 'Nogaama nongu thinganum',
       meaning: 'Eat the palm fruit without the struggle.',
     },
     body:
-      'I joined a diploma wanting the smartest way to make things, not the hardest. So I installed Figma and started designing. Something told me this was going somewhere.',
-    tags: ['Diploma', 'Figma'],
+      'It began with an empty Figma canvas and one question: what is the lightest way to make something beautiful? Every frame since has been an answer.',
+    tags: ['Figma'],
     icon: 'pen',
   },
   {
-    title: 'Design meets code',
+    title: 'Pixels learn to move',
     when: '2022',
     body:
-      'OpenAI opened its API and I had a key the same year. My first coding project was a ChatGPT clone I built for myself. Then a Figma design-to-code plugin let me turn my own designs into working sites.',
-    tags: ['OpenAI API', 'ChatGPT clone', 'Design to code'],
+      'Then the designs wanted to breathe. I picked up code and the first AI tools the year they arrived, and watched still frames turn into pages you could touch.',
+    tags: ['Code', 'OpenAI API', 'Design to code'],
     icon: 'code',
   },
   {
-    title: 'Off the screen',
+    title: 'Three companies, one craft',
     when: '',
     body:
-      'I stepped away from the web and into textiles, then food. Technical and non-technical work, inside real businesses, with real customers.',
-    tags: ['Textiles', 'Food'],
-    icon: 'shop',
-  },
-  {
-    title: 'Back to the web',
-    when: '',
-    body:
-      'Everything I learned out there pulled me back to designing websites. I worked with three companies, then started building my own name.',
-    tags: ['3 companies', 'Personal brand'],
+      'I sharpened it inside three companies, shipping real sites against real deadlines, until the work was ready to carry my own name.',
+    tags: ['3 companies', 'Gokul Makes'],
     icon: 'browser',
   },
   {
-    title: 'People first',
-    when: '',
-    body:
-      'Clients now come from across Tamil Nadu. I like talking to people: I was a public speaker, and five years after I left, my school invited me back to speak to its students.',
-    tags: ['Clients across Tamil Nadu', 'Public speaker'],
-    icon: 'mic',
-  },
-  {
-    title: 'Today',
+    title: 'Spaces, on screen',
     when: 'Now',
     body:
-      'Digital Experience Designer. Some call it web architect. I build websites and sales systems for architects and real estate developers, so the right clients come to you, not the other way round.',
+      'Now I design for the people who design places. Websites and sales systems for architects and real estate developers, built so the right clients find you, not the other way round.',
     tags: ['Founder, Luno Tech', 'Architecture', 'Real estate'],
     icon: 'compass',
   },

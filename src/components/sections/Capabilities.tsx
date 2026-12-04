@@ -1,6 +1,7 @@
 'use client';
 
 import styles from './Capabilities.module.css';
+import TamilWord from '@/components/ui/TamilWord';
 
 interface CapabilityItem {
   num: string;
@@ -43,7 +44,10 @@ export default function Capabilities() {
       <div className={styles.capabilities}>
         <div className={styles.header}>
           <div className={styles.logoRow}>
-            <h2 className={styles.wordmark}>What Gokul makes</h2>
+            <h2 className={styles.wordmark}>
+              <TamilWord name="capabilities" />
+              What Gokul makes
+            </h2>
             <p className={styles.tagline}>
               Two things I build for architects <br /> and real estate developers.
             </p>

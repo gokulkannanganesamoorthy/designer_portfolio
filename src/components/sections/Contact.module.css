@@ -146,3 +146,9 @@
 .directLinks a:hover {
   background-size: 30% 1px;
 }
+
+/* Sits right over the title, despite the container's large gap */
+.tamil {
+  margin: 0 auto calc(-1 * var(--space-xl) + 4px);
+  transition: opacity 0.4s ease, color 0.3s ease;
+}

@@ -3,6 +3,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Hero.module.css';
+import { heroTamil } from '@/lib/data';
 
 // Unified cinematic blur reveal variants across all hooks AND final hero text
 const hookVariants = {
@@ -58,6 +59,41 @@ export default function Hero() {
   const [arrowFlying, setArrowFlying] = useState(false);
   const [arrowDocked, setArrowDocked] = useState(false);
   const [replayKey, setReplayKey] = useState(0);
+
+  // "Gokul" at the top; once the visitor scrolls, "Go" turns into its Tamil
+  // spelling, கோ. Back at the top, it turns back.
+  const [tamilShown, setTamilShown] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setTamilShown(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // The two spellings differ in width; the slot eases between them.
+  const flipFrontRef = useRef<HTMLSpanElement>(null);
+  const flipBackRef = useRef<HTMLSpanElement>(null);
+  const [flipWidths, setFlipWidths] = useState<[number, number] | null>(null);
+  useEffect(() => {
+    const measure = () => {
+      const f = flipFrontRef.current?.offsetWidth;
+      const b = flipBackRef.current?.offsetWidth;
+      if (f && b) setFlipWidths([f, b]);
+    };
+    measure();
+    document.fonts?.ready.then(measure);
+    window.addEventListener('resize', measure);
+    return () => window.removeEventListener('resize', measure);
+  }, [mounted, phase]);
+  useEffect(() => {
+    if (!arrowDocked) return;
+    const on = setTimeout(() => setTamilShown(true), 900);
+    const off = setTimeout(() => setTamilShown(false), 3100);
+    return () => {
+      clearTimeout(on);
+      clearTimeout(off);
+    };
+  }, [arrowDocked, replayKey]);
   const [arrowPath, setArrowPath] = useState({
     startX: 0,
     startY: 0,
@@ -452,10 +488,32 @@ export default function Hero() {
                 )}
 
                 <h1 className={styles.title}>
-                  <span ref={gRef} className={styles.gLetter}>
-                    G
+                  <span
+                    className={`${styles.flip} ${
+                      tamilShown ? styles.flipped : ''
+                    }`}
+                    style={
+                      flipWidths
+                        ? { width: tamilShown ? flipWidths[1] : flipWidths[0] }
+                        : undefined
+                    }
+                  >
+                    <span ref={flipFrontRef} className={styles.flipFront}>
+                      <span ref={gRef} className={styles.gLetter}>
+                        {heroTamil.latin[0]}
+                      </span>
+                      {heroTamil.latin.slice(1)}
+                    </span>
+                    <span
+                      ref={flipBackRef}
+                      className={styles.flipBack}
+                      lang="ta"
+                      aria-hidden="true"
+                    >
+                      {heroTamil.tamil}
+                    </span>
                   </span>
-                  okul Makes
+                  kul Makes
                 </h1>
                 <p className={styles.subtitle}>
                   Turning brands into experiences.

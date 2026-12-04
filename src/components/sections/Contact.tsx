@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Contact.module.css';
 import ContactForm from './ContactForm';
 import { profile } from '@/lib/data';
+import TamilWord from '@/components/ui/TamilWord';
 
 type Phase =
   | 'IDLE'
@@ -407,6 +408,11 @@ export default function Contact() {
   return (
     <section ref={sectionRef} className={styles.contact} id="contact">
       <div className={styles.container}>
+        <TamilWord
+          name="contact"
+          className={styles.tamil}
+          style={{ opacity: phase === 'IDLE' ? 1 : 0 }}
+        />
         <h2 ref={titleRef} className={styles.title}>
           <span ref={line1Ref} style={{ display: 'inline-block' }}>
             Let's build something

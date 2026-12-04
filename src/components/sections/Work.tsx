@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Work.module.css';
+import TamilWord from '@/components/ui/TamilWord';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -237,7 +238,10 @@ export default function Work() {
       <div className={styles.headerWrap}>
         <header className={styles.header}>
           <div className={styles.logoRow}>
-            <h2 className={styles.wordmark}>Selected work</h2>
+            <h2 className={styles.wordmark}>
+              <TamilWord name="work" />
+              Selected work
+            </h2>
             <p className={styles.tagline}>
               Things I’ve built, <br /> shaped and shipped.
             </p>

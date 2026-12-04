@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import styles from './Clients.module.css';
 import { clientSectors, testimonials } from '@/lib/data';
+import TamilWord from '@/components/ui/TamilWord';
 
 const CLIENTS = [
   'Symphozen Labs',
@@ -678,7 +679,10 @@ export default function Clients() {
     >
       <div className={styles.container}>
         <div className={styles.logoRow}>
-          <h2 className={styles.wordmark}>Brands I’ve worked with</h2>
+          <h2 className={styles.wordmark}>
+            <TamilWord name="clients" />
+            Brands I’ve worked with
+          </h2>
           <p className={styles.tagline}>
             A few partners I&apos;ve
             <br /> worked with.

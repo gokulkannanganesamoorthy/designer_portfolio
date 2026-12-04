@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Story.module.css';
 import { about, profile, story, type Chapter } from '@/lib/data';
+import TamilWord from '@/components/ui/TamilWord';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -95,6 +96,7 @@ export default function Story() {
   const listRef = useRef<HTMLOListElement>(null);
   const facesRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<ScrollTrigger | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
   const [pinned, setPinned] = useState(false);
   const [seen, setSeen] = useState<number[]>([]);
@@ -146,6 +148,7 @@ export default function Story() {
         },
         onUpdate: (self) => {
           const pos = self.progress * (TOTAL - 1);
+          trackRef.current?.style.setProperty('--p', String(self.progress));
           render(pos);
           setActive(Math.round(pos));
         },
@@ -202,7 +205,10 @@ export default function Story() {
     <section className={styles.about} id="about" aria-label={about.title}>
       <div ref={stageRef} className={styles.stage}>
         <header className={styles.header}>
-          <h2 className={styles.wordmark}>{about.title}</h2>
+          <h2 className={styles.wordmark}>
+            <TamilWord name="about" />
+            {about.title}
+          </h2>
           <p className={styles.tagline}>
             {about.tagline.map((line, i) => (
               <span key={i}>
@@ -251,8 +257,11 @@ export default function Story() {
                 <h3 className={styles.chapterTitle}>{c.title}</h3>
                 {c.quote && (
                   <blockquote className={styles.quote}>
-                    <p lang="ta-Latn">{c.quote.text}</p>
-                    <footer>{c.quote.meaning}</footer>
+                    <p lang="ta">{c.quote.text}</p>
+                    <footer>
+                      {c.quote.sound && <span lang="ta-Latn">{c.quote.sound} · </span>}
+                      {c.quote.meaning}
+                    </footer>
                   </blockquote>
                 )}
                 <p className={styles.chapterBody}>{c.body}</p>
@@ -276,6 +285,10 @@ export default function Story() {
 
         {/* Progress: each chapter you pass turns black; the current one shows its name */}
         <nav className={styles.timeline} aria-label="Story chapters">
+          <div ref={trackRef} className={styles.track} aria-hidden="true">
+            <span className={styles.trackFill} />
+            <span className={styles.trackHead} />
+          </div>
           <ol className={styles.stops}>
             {story.map((c, i) => (
               <li
