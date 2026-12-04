@@ -1,62 +1,39 @@
 import type { Metadata, Viewport } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
-import localFont from 'next/font/local';
-import { JetBrains_Mono } from 'next/font/google';
+import { Carrois_Gothic, Geist_Mono, Kumbh_Sans } from 'next/font/google';
 import Footer from '../components/layout/Footer';
 import SmoothScroll from '../components/layout/SmoothScroll';
 import { ThemeProvider } from '../components/layout/ThemeProvider';
 import './globals.css';
 import Navigation from '@/components/layout/Navigation';
 
-const nohemi = localFont({
-  src: [
-    {
-      path: '../../public/fonts/nohemi/Nohemi-Regular.woff',
-      weight: '400',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/nohemi/Nohemi-Medium.woff',
-      weight: '500',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/nohemi/Nohemi-SemiBold.woff',
-      weight: '600',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/nohemi/Nohemi-Bold.woff',
-      weight: '700',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/nohemi/Nohemi-ExtraBold.woff',
-      weight: '800',
-      style: 'normal',
-    },
-    {
-      path: '../../public/fonts/nohemi/Nohemi-Black.woff',
-      weight: '900',
-      style: 'normal',
-    },
-  ],
-  variable: '--font-primary',
+// Titles: Kumbh Sans (primary). Body: Carrois Gothic. Labels: Geist Mono.
+const kumbhSans = Kumbh_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600'],
+  variable: '--ff-display',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+// Carrois Gothic ships one weight (400).
+const carroisGothic = Carrois_Gothic({
   subsets: ['latin'],
-  variable: '--font-secondary',
+  weight: '400',
+  variable: '--ff-sans',
   display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
 });
+
+const geistMono = Geist_Mono({
+  subsets: ['latin'],
+  variable: '--ff-mono',
+  display: 'swap',
+});
+
+const fontVars = `${kumbhSans.variable} ${carroisGothic.variable} ${geistMono.variable}`;
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#0A0A0A' },
-  ],
+  themeColor: '#FFFFFF',
+  colorScheme: 'light',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -208,7 +185,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${nohemi.variable} ${jetbrainsMono.variable}`}
+      className={fontVars}
     >
       <head>
         <link
@@ -225,7 +202,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${nohemi.variable} ${jetbrainsMono.variable} antialiased`}
+        className={`${fontVars} antialiased`}
       >
         <ThemeProvider>
           <script
@@ -238,7 +215,7 @@ export default function RootLayout({
               __html: '<!-- Designing the Invisible. -->',
             }}
           />
-          <Navigation delay={6.5} />
+          <Navigation />
           <SmoothScroll>
             {children}
             <Footer />

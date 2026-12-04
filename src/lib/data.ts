@@ -1,208 +1,118 @@
-// Global Data Configuration - Designing the Invisible
+// Global data configuration
+//
+// Everything a client should be able to trust lives here. Fill in the empty
+// values with real facts: anything left empty simply doesn't show on the site.
 
 export const navigationLinks = [
-  { name: 'PHILOSOPHY', href: '#manifesto' },
-  { name: 'CAPABILITIES', href: '#capabilities' },
-  { name: 'WORK', href: '#work' },
-  { name: 'CLIENTS', href: '#clients' },
-  { name: 'CONTACT', href: '#contact' },
+  { name: 'About', href: '#about' },
+  { name: 'Capabilities', href: '#capabilities' },
+  { name: 'Work', href: '#work' },
+  { name: 'Clients', href: '#clients' },
+  { name: 'Contact', href: '#contact' },
 ];
 
-export const personalInfo = {
+export const profile = {
   name: 'Gokul Kannan',
-  businessName: 'GOKUL MAKES',
-  title: 'Digital Experience Designer',
+  email: 'hello@gokulmakes.in',
   company: 'Luno Tech',
-  role: 'Founder',
-  tagline:
-    'Digital experiences for brands that care about how they are perceived.',
-  services: ['Strategy', 'Art Direction', 'UX', 'Interaction', 'Development'],
+  startedAt: 15,
+  yearsOfPractice: 5,
+
+  // Path under /public, e.g. '/assets/gokul.webp'. Empty = no photo block.
+  photo: '',
+  // City shown in the About facts, e.g. 'Chennai, India'. Empty = hidden.
+  city: '',
+  // WhatsApp number in international format without + or spaces, e.g. '919876543210'.
+  whatsapp: '',
+  // Phone number as you'd like it shown, e.g. '+91 98765 43210'.
+  phone: '',
+  // A booking link (Cal.com, Calendly, Google Calendar…). Empty = hidden.
+  bookingUrl: '',
 };
 
-export const positioning = {
-  headline:
-    'Most digital experiences are designed to be noticed.\nI design the ones people remember.',
-  description:
-    'I work at the intersection of strategy, design and technology — creating digital experiences where every interaction has a reason to exist.',
+// One-line quotes from real clients. Empty list = section hidden.
+export const testimonials: { quote: string; name: string; role: string }[] = [
+  // { quote: '…', name: 'Name', role: 'Principal, Studio' },
+];
+
+// What each client does, shown under its name, e.g. 'Village Woods': 'Residential'.
+export const clientSectors: Record<string, string> = {
+  Castella: 'Architectural hardware',
+  TAT: 'Mobility',
 };
 
-export const invisiblePrinciples = [
-  {
-    id: '01',
-    title: 'PERCEPTION',
-    description:
-      "Why does this feel premium? We engineer the subconscious cues that elevate a brand's value before a single word is read.",
-  },
-  {
-    id: '02',
-    title: 'MOTION',
-    description:
-      'Why does this transition exist? Motion is not decoration; it is feedback, continuity, and physical weight in a digital space.',
-  },
-  {
-    id: '03',
-    title: 'HIERARCHY',
-    description:
-      'Why does the eye go here first? Restraint and extreme negative space guide attention without demanding it.',
-  },
-  {
-    id: '04',
-    title: 'INTERACTION',
-    description:
-      'What happens before the user consciously decides? We design the micro-moments that make interfaces feel inevitable.',
-  },
-  {
-    id: '05',
-    title: 'TECHNOLOGY',
-    description:
-      'What had to happen underneath to make this experience feel effortless? Complex engineering serving a simple feeling.',
-  },
-];
+// Everything the About section says, apart from the chapters below.
+export const about = {
+  title: 'About me',
+  tagline: ['Five years,', 'six chapters.'],
+  chapterWord: 'Chapter',
+  // The button at the end of the last chapter. {name} becomes your first name.
+  cta: 'Write the next chapter with {name}',
+};
 
-export const scrollStory = [
-  { type: 'text', value: "HELLO, I'M GOKUL KANNAN " },
-  {
-    type: 'image',
-    src: 'https://via.placeholder.com/60x60/111111/FFFFFF?text=GK',
-    alt: 'Gokul Portrait',
-  },
-  {
-    type: 'text',
-    value: ' DIGITAL EXPERIENCE DESIGNER & FOUNDER OF LUNO TECH. ',
-  },
-  { type: 'text', value: 'I AM OBSESSED WITH THE INVISIBLE DECISIONS ' },
-  {
-    type: 'image',
-    src: 'https://via.placeholder.com/100x60/111111/FFFFFF?text=EYE',
-    alt: 'Eye Icon',
-  },
-  { type: 'text', value: ' THAT MAKE DIGITAL PRODUCTS FEEL EFFORTLESS. ' },
-  {
-    type: 'text',
-    value: "DESIGN ISN't JUST HOW IT LOOKS, IT'S HOW IT FEELS WHEN YOU ",
-  },
-  {
-    type: 'image',
-    src: 'https://via.placeholder.com/80x40/111111/FFFFFF?text=SCROLL',
-    alt: 'Scroll Icon',
-  },
-  { type: 'text', value: ' DOWN THE PAGE. ' },
-  { type: 'text', value: 'FROM 180MS TRANSITIONS ' },
-  {
-    type: 'image',
-    src: 'https://via.placeholder.com/60x60/111111/FFFFFF?text=TIME',
-    alt: 'Time Icon',
-  },
-  { type: 'text', value: ' TO MAGNETIC CURSORS, I CRAFT EXPERIENCES THAT ' },
-  { type: 'text', value: 'PEOPLE ACTUALLY REMEMBER. ' },
-  {
-    type: 'image',
-    src: 'https://via.placeholder.com/120x60/111111/FFFFFF?text=LUNO',
-    alt: 'Luno Tech',
-  },
-  { type: 'text', value: ' EVERY PIXEL HAS A PURPOSE.' },
-];
+// The About story, told in chapters. `when` is shown if set; leave it empty
+// rather than guess a year.
+export type Chapter = {
+  title: string;
+  when: string;
+  body: string;
+  tags: string[];
+  // The checkpoint icon on the timeline.
+  icon: 'pen' | 'code' | 'shop' | 'browser' | 'mic' | 'compass';
+  quote?: { text: string; meaning: string };
+};
 
-export const articles = [
+export const story: Chapter[] = [
   {
-    title: 'Why Apple Websites Feel Expensive',
-    date: '2024',
+    title: 'The shortcut',
+    when: '2021',
+    quote: {
+      text: 'Nogaama nongu thinnanum.',
+      meaning: 'Eat the palm fruit without the struggle.',
+    },
+    body:
+      'I joined a diploma wanting the smartest way to make things, not the hardest. So I installed Figma and started designing. Something told me this was going somewhere.',
+    tags: ['Diploma', 'Figma'],
+    icon: 'pen',
   },
   {
-    title: 'The 200ms That Makes an Interface Feel Premium',
-    date: '2024',
+    title: 'Design meets code',
+    when: '2022',
+    body:
+      'OpenAI opened its API and I had a key the same year. My first coding project was a ChatGPT clone I built for myself. Then a Figma design-to-code plugin let me turn my own designs into working sites.',
+    tags: ['OpenAI API', 'ChatGPT clone', 'Design to code'],
+    icon: 'code',
   },
   {
-    title: "Why Whitespace Isn't Minimalism",
-    date: '2023',
+    title: 'Off the screen',
+    when: '',
+    body:
+      'I stepped away from the web and into textiles, then food. Technical and non-technical work, inside real businesses, with real customers.',
+    tags: ['Textiles', 'Food'],
+    icon: 'shop',
   },
   {
-    title: 'The Invisible Decisions Behind a Premium Website',
-    date: '2023',
-  },
-];
-
-export const processSteps = [
-  {
-    id: '01',
-    title: 'DISCOVER',
-    description: 'Understand the business, audience and ambition.',
+    title: 'Back to the web',
+    when: '',
+    body:
+      'Everything I learned out there pulled me back to designing websites. I worked with three companies, then started building my own name.',
+    tags: ['3 companies', 'Personal brand'],
+    icon: 'browser',
   },
   {
-    id: '02',
-    title: 'DEFINE',
-    description: 'Find the idea that should drive the experience.',
+    title: 'People first',
+    when: '',
+    body:
+      'Clients now come from across Tamil Nadu. I like talking to people: I was a public speaker, and five years after I left, my school invited me back to speak to its students.',
+    tags: ['Clients across Tamil Nadu', 'Public speaker'],
+    icon: 'mic',
   },
   {
-    id: '03',
-    title: 'DESIGN',
-    description: 'Shape the visual language, interaction and hierarchy.',
-  },
-  {
-    id: '04',
-    title: 'BUILD',
-    description: 'Turn the experience into a fast, responsive digital product.',
-  },
-  {
-    id: '05',
-    title: 'REFINE',
-    description: 'Obsess over the details nobody asked about.',
-  },
-];
-
-export const projects = [
-  {
-    id: 1,
-    title: 'Luminary Portfolio',
-    category: 'Photography Portfolio',
-    url: 'gokul-photography-site.vercel.app',
-    role: 'Strategy, Art Direction, UX, Design, Development',
-    year: '2024',
-    description:
-      'Reframing a photography portfolio as an editorial digital experience.',
-    bgColor: '#F8F7F3',
-  },
-  {
-    id: 2,
-    title: 'Design Studio Portfolio',
-    category: 'Design Studio',
-    url: 'www.orrayson.com',
-    role: 'Strategy, UX, Design, WebGL',
-    year: '2024',
-    description:
-      'A spatial web experience for a multi-disciplinary architecture firm.',
-    bgColor: '#FAFAFA',
-  },
-  {
-    id: 3,
-    title: 'Neon Commerce',
-    category: 'Brutalist Web Design',
-    url: 'gokul-neon-commerce.vercel.app',
-    role: 'Creative Direction, Interaction, Development',
-    year: '2023',
-    description:
-      'Pushing ecommerce conventions through aggressive brutalist typography and fluid layout.',
-    bgColor: '#FCFCFC',
-  },
-];
-
-export const testimonials = [
-  {
-    id: 1,
-    name: 'Alex Rivera',
-    role: 'Design Director, Nexus',
-    text: "Gokul doesn't just design interfaces, he designs the feeling of using them. A rare talent.",
-  },
-  {
-    id: 2,
-    name: 'Sarah Chen',
-    role: 'Founder, Aether',
-    text: "The invisible cylinder effect you're looking at right now? Yeah, that's exactly why we hired him.",
-  },
-  {
-    id: 3,
-    name: 'Elena Rostova',
-    role: 'Creative Lead, Voda',
-    text: 'Every interaction is considered. Every pixel has a purpose. Pure digital craftsmanship.',
+    title: 'Today',
+    when: 'Now',
+    body:
+      'Digital Experience Designer. Some call it web architect. I build websites and sales systems for architects and real estate developers, so the right clients come to you, not the other way round.',
+    tags: ['Founder, Luno Tech', 'Architecture', 'Real estate'],
+    icon: 'compass',
   },
 ];

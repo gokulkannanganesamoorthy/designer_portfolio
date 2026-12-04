@@ -2,50 +2,6 @@
    GOKUL MAKES — "Cool & Dope" Premium
    ═══════════════════════════════════════════════════════════════ */
 
-/* Direct @font-face declarations for Nohemi local font as bulletproof fallback */
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-Medium.woff') format('woff');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-SemiBold.woff') format('woff');
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-Bold.woff') format('woff');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-ExtraBold.woff') format('woff');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Nohemi';
-  src: url('/fonts/nohemi/Nohemi-Black.woff') format('woff');
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* ─── Colors (Light Theme Default) ─── */
   --bg: #ffffff;
@@ -62,24 +18,17 @@
   --card-border: rgba(0, 0, 0, 0.08);
   --card-border-hover: rgba(0, 0, 0, 0.22);
 
-  /* ─── Typography (Primary: Nohemi | Secondary: JetBrains Mono) ─── */
-  --font-heading: var(
-    --font-primary,
-    'Nohemi',
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif
-  );
-  --font-display: var(
-    --font-primary,
-    'Nohemi',
-    -apple-system,
-    BlinkMacSystemFont,
-    sans-serif
-  );
-  --font-body: var(--font-secondary, 'JetBrains Mono', monospace);
-  --font-subhead: var(--font-secondary, 'JetBrains Mono', monospace);
-  --font-mono: var(--font-secondary, 'JetBrains Mono', monospace);
+  /* ─── Typography ───
+     Display (Kumbh Sans)     — titles, statements, project names
+     Sans    (Carrois Gothic)  — body copy, UI
+     Mono    (Geist Mono)      — labels, numbers, metadata */
+  --font-display-face: var(--ff-display), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: var(--ff-sans), -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--ff-mono), ui-monospace, monospace;
+  --font-heading: var(--font-display-face);
+  --font-display: var(--font-display-face);
+  --font-body: var(--font-sans);
+  --font-subhead: var(--font-sans);
 
   /* Consistent Section Typography across all sections */
   --text-section-title: clamp(2.5rem, 6vw, 5.5rem);
@@ -221,4 +170,35 @@ video {
   max-width: var(--max-width);
   margin: 0 auto;
   width: 100%;
+}
+
+/* ─── Keyboard focus ─── */
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

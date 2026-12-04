@@ -67,12 +67,34 @@ export default function Hero() {
 
   const [ctaVisible, setCtaVisible] = useState(false);
   const [ctaExpanded, setCtaExpanded] = useState(false);
+  // Set when the intro is skipped; remounts AnimatePresence so a half-finished
+  // hook exit can't hold the final hero back.
+  const [skipped, setSkipped] = useState(false);
 
   const timeoutsRef = useRef<NodeJS.Timeout[]>([]);
 
   const clearAllTimeouts = () => {
     timeoutsRef.current.forEach((t) => clearTimeout(t));
     timeoutsRef.current = [];
+  };
+
+  // Jump straight to the finished hero: used for repeat visits, reduced motion,
+  // and when the visitor scrolls, clicks or presses a key during the intro.
+  const finishNow = () => {
+    clearAllTimeouts();
+    setSkipped(true);
+    setPhase(3);
+    setLinesFlown(false);
+    setLinesHandedOver(true);
+    setArrowRevealed(false);
+    setArrowFlying(false);
+    setArrowDocked(true);
+    setCtaVisible(true);
+    setCtaExpanded(true);
+    window.dispatchEvent(new CustomEvent('hero-sequence-done'));
+    try {
+      sessionStorage.setItem('hero-intro-seen', '1');
+    } catch {}
   };
 
   const runSequence = () => {
@@ -86,6 +108,7 @@ export default function Hero() {
       }
     }
 
+    setSkipped(false);
     setPhase(0);
     setLinesFlown(false);
     setLinesHandedOver(false);
@@ -101,10 +124,10 @@ export default function Hero() {
 
     // Sequence of intro hooks with smooth, responsive blur reveal cadence
     const t1 = setTimeout(() => setPhase(1), 200); // Hook 1
-    const t2 = setTimeout(() => setPhase(2), 2000); // Hook 2
-    const t3 = setTimeout(() => setPhase(3), 4000); // Hook 3: GOKUL MAKES with 2 underscore lines
+    const t2 = setTimeout(() => setPhase(2), 1500); // Hook 2
+    const t3 = setTimeout(() => setPhase(3), 2800); // Hook 3: GOKUL MAKES with 2 underscore lines
 
-    // At 4800ms (soon after Phase 3): compute exact pixel coordinates and reveal small Arrow Mark on left of "G"
+    // At 3400ms (soon after Phase 3): compute exact pixel coordinates and reveal small Arrow Mark on left of "G"
     const tArrowPrep = setTimeout(() => {
       const gRect = gRef.current?.getBoundingClientRect();
       const circleRect = buttonCircleRef.current?.getBoundingClientRect();
@@ -134,9 +157,9 @@ export default function Hero() {
         });
       }
       setArrowRevealed(true);
-    }, 4800);
+    }, 3400);
 
-    // At 5500ms: launch BOTH the two underscore lines AND the arrow mark simultaneously
+    // At 3900ms: launch BOTH the two underscore lines AND the arrow mark simultaneously
     const tLaunch = setTimeout(() => {
       const topTarget = document.getElementById('nav-line-top-target');
       const bottomTarget = document.getElementById('nav-line-bottom-target');
@@ -192,12 +215,15 @@ export default function Hero() {
       setLinesFlown(true);
       setArrowFlying(true);
 
-      // Exactly when flight completes at 6500ms (1.0s flight duration):
+      // Exactly when flight completes at 4900ms (1.0s flight duration):
       // Hand over hamburger lines to Navigation and reveal the docked circle
       const tHandover = setTimeout(() => {
         window.dispatchEvent(new CustomEvent('hero-sequence-done'));
         setLinesHandedOver(true);
         setCtaVisible(true);
+        try {
+          sessionStorage.setItem('hero-intro-seen', '1');
+        } catch {}
       }, 1000);
 
       // Arrow locks into the circle; right edge ')' begins its slow, luxurious 1.35s expansion
@@ -207,15 +233,55 @@ export default function Hero() {
       }, 1150);
 
       timeoutsRef.current.push(tHandover, tArrowDock);
-    }, 5500);
+    }, 3900);
 
     timeoutsRef.current.push(t1, t2, t3, tArrowPrep, tLaunch);
   };
 
   useEffect(() => {
     setMounted(true);
+
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem('hero-intro-seen') === '1';
+    } catch {}
+
+    if (reducedMotion || seen) {
+      finishNow();
+      return () => clearAllTimeouts();
+    }
+
     runSequence();
-    return () => clearAllTimeouts();
+
+    // Any intent to move on skips the rest of the intro.
+    const skip = () => {
+      finishNow();
+      removeSkipListeners();
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      skip();
+    };
+    const removeSkipListeners = () => {
+      window.removeEventListener('wheel', skip);
+      window.removeEventListener('touchmove', skip);
+      window.removeEventListener('pointerdown', skip);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('hero-sequence-done', removeSkipListeners);
+    };
+    window.addEventListener('wheel', skip, { passive: true });
+    window.addEventListener('touchmove', skip, { passive: true });
+    window.addEventListener('pointerdown', skip);
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('hero-sequence-done', removeSkipListeners);
+
+    return () => {
+      clearAllTimeouts();
+      removeSkipListeners();
+    };
   }, []);
 
   const handleCtaClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
@@ -236,8 +302,20 @@ export default function Hero() {
   return (
     <section className={styles.heroContainer} id="hero">
       <div className={styles.wrapper}>
+        {/* Keeps a real heading in the page (and the server HTML) while the intro plays */}
+        {phase !== 3 && (
+          <h1 className={styles.srOnly}>
+            Gokul Makes — Digital Experience Designer. Turning brands into
+            experiences.
+          </h1>
+        )}
+
         {/* Hook Sequence */}
-        <AnimatePresence mode="wait">
+        <AnimatePresence
+          mode="wait"
+          key={skipped ? 'skipped' : 'intro'}
+          initial={!skipped}
+        >
           {phase === 1 && (
             <motion.div
               key="hook1"
@@ -377,7 +455,7 @@ export default function Hero() {
                   <span ref={gRef} className={styles.gLetter}>
                     G
                   </span>
-                  OKUL MAKES
+                  okul Makes
                 </h1>
                 <p className={styles.subtitle}>
                   Turning brands into experiences.

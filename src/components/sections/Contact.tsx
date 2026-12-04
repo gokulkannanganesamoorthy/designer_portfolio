@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Contact.module.css';
 import ContactForm from './ContactForm';
-import PhysicsShapes from './PhysicsShapes';
+import { profile } from '@/lib/data';
 
 type Phase =
   | 'IDLE'
@@ -406,7 +406,6 @@ export default function Contact() {
 
   return (
     <section ref={sectionRef} className={styles.contact} id="contact">
-      <PhysicsShapes />
       <div className={styles.container}>
         <h2 ref={titleRef} className={styles.title}>
           <span ref={line1Ref} style={{ display: 'inline-block' }}>
@@ -423,16 +422,50 @@ export default function Contact() {
 
         <button
           ref={buttonRef}
+          type="button"
           onClick={handleStartDialogue}
           className={styles.centerpieceBtn}
           style={{ pointerEvents: phase === 'IDLE' ? 'auto' : 'none' }}
         >
           <span className={styles.btnText}>
-            Start The
+            Plan your
             <br />
-            Dialogue
+            project
           </span>
         </button>
+
+        <div
+          className={styles.direct}
+          style={{ opacity: phase === 'IDLE' ? 1 : 0 }}
+        >
+          <span className={styles.directLabel}>Or reach me directly</span>
+          <div className={styles.directLinks}>
+            {profile.whatsapp && (
+              <a
+                href={`https://wa.me/${profile.whatsapp}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp
+              </a>
+            )}
+            {profile.phone && (
+              <a href={`tel:${profile.phone.replace(/\s/g, '')}`}>
+                {profile.phone}
+              </a>
+            )}
+            {profile.bookingUrl && (
+              <a
+                href={profile.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a call
+              </a>
+            )}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </div>
+        </div>
       </div>
 
       {/* Full screen overlay */}
@@ -447,8 +480,10 @@ export default function Contact() {
       <AnimatePresence>
         {(phase === 'TEXT_SCROLLING' || phase === 'FORM_ACTIVE') && (
           <motion.button
+            type="button"
             className={styles.closeBtn}
             onClick={closeForm}
+            aria-label="Close contact form"
             initial={{ opacity: 0, scale: 0.8 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.8 }}
@@ -462,6 +497,7 @@ export default function Contact() {
               strokeWidth="2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              aria-hidden="true"
             >
               <line x1="18" y1="6" x2="6" y2="18"></line>
               <line x1="6" y1="6" x2="18" y2="18"></line>

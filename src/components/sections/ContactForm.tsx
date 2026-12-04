@@ -23,7 +23,7 @@ const STEPS = [
   },
   {
     id: 'email',
-    label: 'Where can i contact you?',
+    label: 'Where can I contact you?',
     placeholder: 'me@domain.com',
     type: 'email',
   },
@@ -38,6 +38,14 @@ export default function ContactForm({ onComplete }: ContactFormProps) {
     details: '',
   });
   const inputRef = useRef<HTMLInputElement>(null);
+  const [error, setError] = useState('');
+
+  const isStepValid = (id: keyof typeof formData) => {
+    const value = formData[id].trim();
+    if (!value) return false;
+    if (id === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    return true;
+  };
 
   useEffect(() => {
     // Focus input on step change after animation completes
@@ -51,7 +59,13 @@ export default function ContactForm({ onComplete }: ContactFormProps) {
 
   const handleNext = () => {
     const currentStepId = STEPS[step].id as keyof typeof formData;
-    if (!formData[currentStepId].trim()) return;
+    if (!isStepValid(currentStepId)) {
+      if (currentStepId === 'email' && formData.email.trim()) {
+        setError('That email address doesn’t look right.');
+      }
+      return;
+    }
+    setError('');
 
     if (step < STEPS.length - 1) {
       setDirection(1);
@@ -61,7 +75,9 @@ export default function ContactForm({ onComplete }: ContactFormProps) {
       onComplete();
 
       // Simple mailto fallback since no backend
-      const mailtoLink = `mailto:hello@gokulmakes.in?subject=Project Inquiry from ${formData.name}&body=${encodeURIComponent(
+      const mailtoLink = `mailto:hello@gokulmakes.in?subject=${encodeURIComponent(
+        `Project inquiry from ${formData.name}`,
+      )}&body=${encodeURIComponent(
         `Name: ${formData.name}\nEmail: ${formData.email}\n\nDetails:\n${formData.details}`,
       )}`;
       window.location.href = mailtoLink;
@@ -111,6 +127,7 @@ export default function ContactForm({ onComplete }: ContactFormProps) {
         <AnimatePresence>
           {step > 0 && (
             <motion.button
+              type="button"
               className={styles.backBtn}
               onClick={handleBack}
               initial={{ opacity: 0, x: -15, filter: 'blur(4px)' }}
@@ -133,24 +150,53 @@ export default function ContactForm({ onComplete }: ContactFormProps) {
             exit="exit"
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
-            <label className={styles.stepLabel}>{STEPS[step].label}</label>
+            <label
+              className={styles.stepLabel}
+              htmlFor={`contact-${STEPS[step].id}`}
+            >
+              {STEPS[step].label}
+            </label>
             <input
               ref={inputRef}
+              id={`contact-${STEPS[step].id}`}
+              name={STEPS[step].id}
+              autoComplete={
+                STEPS[step].id === 'name'
+                  ? 'name'
+                  : STEPS[step].id === 'email'
+                    ? 'email'
+                    : 'off'
+              }
+              aria-invalid={error ? true : undefined}
+              aria-describedby={error ? 'contact-error' : undefined}
               type={STEPS[step].type}
               className={styles.inputField}
               placeholder={STEPS[step].placeholder}
               value={formData[STEPS[step].id as keyof typeof formData]}
-              onChange={(e) =>
-                setFormData({ ...formData, [STEPS[step].id]: e.target.value })
-              }
+              onChange={(e) => {
+                setError('');
+                setFormData({ ...formData, [STEPS[step].id]: e.target.value });
+              }}
               onKeyDown={handleKeyDown}
             />
+            {error && (
+              <div id="contact-error" role="alert" className={styles.hint}>
+                {error}
+              </div>
+            )}
             <div className={styles.hint}>
               Press <span className={styles.enterKey}>Enter ↵</span> to continue
             </div>
+            {step === STEPS.length - 1 && (
+              <div className={styles.hint}>
+                This opens your email app. You can also write to
+                hello@gokulmakes.in directly.
+              </div>
+            )}
             <button
               className={styles.nextBtn}
               onClick={handleNext}
+              type="button"
               disabled={
                 !formData[STEPS[step].id as keyof typeof formData].trim()
               }

@@ -25,7 +25,7 @@
 }
 
 .title {
-  font-family: var(--font-secondary);
+  font-family: var(--font-display);
   font-size: clamp(1.8rem, 3.5vw, 3.4rem);
   font-weight: 400;
   color: var(--fg); /* Changed from fg-dim to fg to be black by default */
@@ -45,11 +45,10 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  text-transform: uppercase;
-  font-family: var(--font-primary);
+  font-family: var(--font-display);
   font-size: var(--text-subhead);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  font-weight: 500;
+  letter-spacing: -0.03em;
   will-change: transform;
   z-index: 10;
   transition: transform 0.3s ease, box-shadow 0.5s ease;
@@ -109,4 +108,41 @@
 .closeBtn:hover {
   background: rgba(128, 128, 128, 0.1);
   transform: scale(1.1);
+}
+
+/* ─── Direct contact options ─── */
+.direct {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: calc(var(--space-lg) * -1);
+  transition: opacity 0.3s ease;
+}
+
+.directLabel {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.directLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 28px;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+}
+
+.directLinks a {
+  padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 0.4s var(--ease-expo);
+}
+
+.directLinks a:hover {
+  background-size: 30% 1px;
 }

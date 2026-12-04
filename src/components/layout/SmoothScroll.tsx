@@ -10,16 +10,19 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
-    // Luxury soft-close hydraulic inertia:
-    // Heavy damping that gently cushions fast scrolls like premium soft-close furniture
+    // Visitors who ask for less motion get native scrolling.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    // Light smoothing: settles quickly and travels the distance the wheel asks for.
     const lenis = new Lenis({
-      duration: 1.8,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      lerp: 0.12,
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.75, // Cushions and dampens high-speed spins
-      touchMultiplier: 1.2,
+      wheelMultiplier: 1,
+      touchMultiplier: 1,
       infinite: false,
     });
 

@@ -8,7 +8,7 @@ import { RoughNotation } from 'react-rough-notation';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MANIFESTO_TEXT = `I don't just design interfaces. \n I design the experience around them. \n \n The pause before a click. The silence between transitions. \n The invisible architecture of attention. \n Every pixel is a decision. Every whitespace is a statement. \n I build experiences that make people stop, feel, and remember.`;
+const MANIFESTO_TEXT = `I don't just design websites. \n I design the experience around them.`;
 
 export default function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,7 +28,7 @@ export default function Manifesto() {
         pin: true,
         pinSpacing: true, // Keep the spacing so the page doesn't jump
         start: 'center center', // Freeze the section exactly when it hits the center
-        end: '+=100%', // Increased overall scroll distance to give everything more breathing room
+        end: '+=60%', // Enough distance to read the reveal without holding the page for a full screen
         scrub: 0.3,
         onUpdate: (self) => {
           const progress = self.progress;
@@ -128,7 +128,7 @@ export default function Manifesto() {
       >
         <RoughNotation
           type="circle"
-          padding={4}
+          padding={[6, 12]}
           show={show}
           color="var(--fg)"
           strokeWidth={2}
@@ -171,15 +171,9 @@ export default function Manifesto() {
   };
 
   return (
-    <section ref={sectionRef} className={styles.manifesto} id="manifesto">
+    <section ref={sectionRef} className={styles.manifesto} id="manifesto" aria-label="What I believe">
       <div className={styles.container}>
         <div className={styles.inner}>
-          <div className={styles.logoRow}>
-            <h2 className={styles.wordmark}>More about me</h2>
-            <p className={styles.tagline}>
-              I design what happens <br /> behind the screen, too.
-            </p>
-          </div>
           <div ref={wordsRef} className={styles.textBlock}>
             {words.map((word, index) => {
               if (word === '\n') {

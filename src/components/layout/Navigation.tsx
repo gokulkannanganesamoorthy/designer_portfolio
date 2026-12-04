@@ -5,10 +5,6 @@ import { motion, AnimatePresence, useScroll, useMotionValueEvent } from 'framer-
 import styles from './Navigation.module.css';
 import { navigationLinks as links } from '@/lib/data';
 
-interface NavigationProps {
-  delay?: number;
-}
-
 const containerVariants = {
   hidden: { width: 0, opacity: 0 },
   show: {
@@ -42,7 +38,7 @@ const itemVariants = {
   },
 };
 
-export default function Navigation({ delay = 8 }: NavigationProps) {
+export default function Navigation() {
   const [isHovered, setIsHovered] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
@@ -162,7 +158,18 @@ export default function Navigation({ delay = 8 }: NavigationProps) {
       >
         <motion.nav
           className={styles.navPill}
-          onClick={handlePillClick}
+          aria-label="Main"
+          onFocus={() => {
+            if (!isMobile) setIsHovered(true);
+          }}
+          onBlur={(e) => {
+            if (!isMobile && !e.currentTarget.contains(e.relatedTarget as Node)) {
+              setIsHovered(false);
+            }
+          }}
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') setIsHovered(false);
+          }}
           onHoverStart={() => {
             if (!isMobile) {
               setIsHovered(true);
@@ -176,14 +183,6 @@ export default function Navigation({ delay = 8 }: NavigationProps) {
             }
           }}
           transition={{ duration: 0.2 }}
-          aria-label="Navigation Menu"
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              handlePillClick();
-            }
-          }}
         >
           {/* The animated snake oval border on desktop hover */}
           {!isMobile && (
@@ -202,10 +201,14 @@ export default function Navigation({ delay = 8 }: NavigationProps) {
 
           <AnimatePresence mode="wait">
             {!isHovered || isMobile ? (
-              <motion.div
+              <motion.button
+                type="button"
                 key="icon"
                 className={styles.menuIcon}
                 exit={{ opacity: 0 }}
+                onClick={handlePillClick}
+                aria-label={isMobileOpen ? 'Close menu' : 'Open menu'}
+                aria-expanded={isMobile ? isMobileOpen : isHovered}
               >
                 <motion.div
                   id="nav-line-top-target"
@@ -225,7 +228,7 @@ export default function Navigation({ delay = 8 }: NavigationProps) {
                   }}
                   transition={{ duration: 0.2 }}
                 />
-              </motion.div>
+              </motion.button>
             ) : (
               <motion.div
                 key="links"
@@ -267,7 +270,7 @@ export default function Navigation({ delay = 8 }: NavigationProps) {
             data-lenis-prevent="true"
           >
             <div className={styles.mobileHeader}>
-              <span className={styles.mobileBrand}>GOKUL KANNAN</span>
+              <span className={styles.mobileBrand}>Gokul Kannan</span>
               <button
                 type="button"
                 className={styles.mobileCloseBtn}
