@@ -54,11 +54,13 @@ export const tamilTitles = {
 export const heroTamil = { latin: 'Go', tamil: 'கோ' };
 
 // The About section. In `manifesto`, \n starts a new line and \n \n leaves a
-// blank line. Some words animate on their own: pause, stop, architecture,
-// pixel, statement, feel and experience.
+// blank line. Words wrapped in *stars* stay dark before the rest is revealed:
+// read alone, they form a hidden line ("I'm Gokul. I design the experience.").
+// Some words animate on their own: pause, stop, architecture, pixel,
+// statement, feel and experience.
 export const about = {
   title: 'About me',
   tagline: ['I design what happens', 'behind the screen, too.'],
   manifesto:
-    "I don't just design interfaces. \n I design the experience around them. \n \n The pause before a click. The silence between transitions. \n The invisible architecture of attention. \n Every pixel is a decision. Every whitespace is a statement. \n I build experiences that make people stop, feel, and remember.",
+    "*I'm* *Gokul.* At fifteen, I opened Figma \n and never quite closed it. \n \n Frames turned into code, and code into pages people could touch. \n Three companies sharpened the craft. \n Five years on, every pixel is still a decision. \n Now *I* *design* for brands of every shape, \n and most of all for the people who design places, \n shaping *the* *experience* of a space before it is built.",
 };

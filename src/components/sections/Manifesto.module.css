@@ -265,5 +265,5 @@
 
 /* Room for the hand-drawn circle so it doesn't collide with neighbouring words */
 .experienceWord {
-  margin: 0 0.45em;
+  margin: 0;
 }

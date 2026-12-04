@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { cloneElement, isValidElement, useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Manifesto.module.css';
@@ -22,8 +22,14 @@ export default function Manifesto() {
 
     const words = wordsRef.current.querySelectorAll(`.${styles.word}`);
 
+    // Key words (marked *like this* in the text) stay dark from the start:
+    // read alone, they say the whole thing in one line.
+    const isKey = (el: Element) => !!el.closest('[data-key]');
+
     const ctx = gsap.context(() => {
-      gsap.set(words, { opacity: 0.15, y: 8 });
+      words.forEach((w) => {
+        gsap.set(w, isKey(w) ? { opacity: 1, y: 0 } : { opacity: 0.15, y: 8 });
+      });
 
       ScrollTrigger.create({
         trigger: sectionRef.current, // Pin the whole section
@@ -45,10 +51,12 @@ export default function Manifesto() {
               Math.min(1, wordProgress * 1.4),
             );
 
-            gsap.set(word, {
-              opacity: 0.15 + textRevealProgress * 0.85,
-              y: 8 * (1 - textRevealProgress),
-            });
+            if (!isKey(word)) {
+              gsap.set(word, {
+                opacity: 0.15 + textRevealProgress * 0.85,
+                y: 8 * (1 - textRevealProgress),
+              });
+            }
 
             // Effects take a MASSIVE 15x longer to finish so they are extremely bold and visible
             const effectProgress = Math.max(0, Math.min(1, wordProgress / 15));
@@ -130,7 +138,7 @@ export default function Manifesto() {
       >
         <RoughNotation
           type="circle"
-          padding={[6, 12]}
+          padding={[6, 10]}
           show={show}
           color="var(--fg)"
           strokeWidth={2}
@@ -191,7 +199,11 @@ export default function Manifesto() {
             </p>
           </div>
           <div ref={wordsRef} className={styles.textBlock}>
-            {words.map((word, index) => {
+            {words.map((raw, index) => {
+              // *word* marks a key word: dark from the start.
+              const isKeyWord = raw.length > 2 && raw.startsWith('*') && raw.endsWith('*');
+              const word = isKeyWord ? raw.slice(1, -1) : raw;
+              const el = (() => {
               if (word === '\n') {
                 return <br key={index} />;
               }
@@ -318,6 +330,12 @@ export default function Manifesto() {
                   <span className={styles.word}>{word}</span>{' '}
                 </span>
               );
+              })();
+              return isKeyWord && isValidElement(el)
+                ? cloneElement(el as React.ReactElement<Record<string, unknown>>, {
+                    'data-key': 'true',
+                  })
+                : el;
             })}
           </div>
         </div>
