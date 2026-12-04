@@ -26,7 +26,7 @@
 
 .logoRow {
   display: flex;
-  align-items: flex-start;
+  align-items: last baseline;
   gap: clamp(16px, 2.5vw, 40px);
   margin-bottom: clamp(12px, 2vw, 24px);
   flex-wrap: wrap;
@@ -50,7 +50,6 @@
   color: var(--fg-dim);
   font-weight: 400;
   letter-spacing: -0.01em;
-  padding-top: clamp(2px, 0.6vw, 10px);
   margin: 0;
   white-space: normal;
   max-width: 440px;
@@ -267,70 +266,4 @@
 /* Room for the hand-drawn circle so it doesn't collide with neighbouring words */
 .experienceWord {
   margin: 0 0.45em;
-}
-
-/* ─── Story: who Gokul is ─── */
-.story {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: clamp(24px, 5vw, 80px);
-  align-items: end;
-}
-
-.storyText {
-  max-width: 760px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.storyLead {
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin: 0;
-}
-
-.storyBody {
-  font-family: var(--font-sans);
-  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
-  line-height: 1.6;
-  color: var(--fg-dim);
-  margin: 0;
-  max-width: 620px;
-}
-
-.facts {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 28px;
-  font-family: var(--font-mono);
-  font-size: var(--text-micro);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-}
-
-.portrait {
-  width: clamp(160px, 20vw, 280px);
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 6px;
-  filter: grayscale(1);
-}
-
-@media (max-width: 768px) {
-  .story {
-    grid-template-columns: 1fr;
-  }
-
-  .portrait {
-    order: -1;
-    width: 160px;
-  }
 }

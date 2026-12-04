@@ -53,64 +53,12 @@ export const tamilTitles = {
 // The hero title: this part of the name turns into Tamil and back.
 export const heroTamil = { latin: 'Go', tamil: 'கோ' };
 
-// Everything the About section says, apart from the chapters below.
+// The About section. In `manifesto`, \n starts a new line and \n \n leaves a
+// blank line. Some words animate on their own: pause, stop, architecture,
+// pixel, statement, feel and experience.
 export const about = {
   title: 'About me',
-  tagline: ['Five years,', 'one canvas.'],
-  chapterWord: 'Chapter',
-  // The button at the end of the last chapter. {name} becomes your first name.
-  cta: 'Write the next chapter with {name}',
+  tagline: ['I design what happens', 'behind the screen, too.'],
+  manifesto:
+    "I don't just design interfaces. \n I design the experience around them. \n \n The pause before a click. The silence between transitions. \n The invisible architecture of attention. \n Every pixel is a decision. Every whitespace is a statement. \n I build experiences that make people stop, feel, and remember.",
 };
-
-// The About story, told in chapters. `when` is shown if set; leave it empty
-// rather than guess a year.
-export type Chapter = {
-  title: string;
-  when: string;
-  body: string;
-  tags: string[];
-  // The checkpoint icon on the timeline.
-  icon: 'pen' | 'code' | 'shop' | 'browser' | 'mic' | 'compass';
-  quote?: { text: string; sound?: string; meaning: string };
-};
-
-export const story: Chapter[] = [
-  {
-    title: 'A blank frame',
-    when: '2021',
-    quote: {
-      text: 'நோகாம நொங்கு திங்கணும்',
-      // How it sounds, for people who don't read Tamil.
-      sound: 'Nogaama nongu thinganum',
-      meaning: 'Eat the palm fruit without the struggle.',
-    },
-    body:
-      'It began with an empty Figma canvas and one question: what is the lightest way to make something beautiful? Every frame since has been an answer.',
-    tags: ['Figma'],
-    icon: 'pen',
-  },
-  {
-    title: 'Pixels learn to move',
-    when: '2022',
-    body:
-      'Then the designs wanted to breathe. I picked up code and the first AI tools the year they arrived, and watched still frames turn into pages you could touch.',
-    tags: ['Code', 'OpenAI API', 'Design to code'],
-    icon: 'code',
-  },
-  {
-    title: 'Three companies, one craft',
-    when: '',
-    body:
-      'I sharpened it inside three companies, shipping real sites against real deadlines, until the work was ready to carry my own name.',
-    tags: ['3 companies', 'Gokul Makes'],
-    icon: 'browser',
-  },
-  {
-    title: 'Spaces, on screen',
-    when: 'Now',
-    body:
-      'Now I design for the people who design places. Websites and sales systems for architects and real estate developers, built so the right clients find you, not the other way round.',
-    tags: ['Founder, Luno Tech', 'Architecture', 'Real estate'],
-    icon: 'compass',
-  },
-];

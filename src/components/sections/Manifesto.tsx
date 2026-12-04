@@ -5,10 +5,12 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import styles from './Manifesto.module.css';
 import { RoughNotation } from 'react-rough-notation';
+import { about } from '@/lib/data';
+import TamilWord from '@/components/ui/TamilWord';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const MANIFESTO_TEXT = `I don't just design websites. \n I design the experience around them.`;
+const MANIFESTO_TEXT = about.manifesto;
 
 export default function Manifesto() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -28,7 +30,7 @@ export default function Manifesto() {
         pin: true,
         pinSpacing: true, // Keep the spacing so the page doesn't jump
         start: 'center center', // Freeze the section exactly when it hits the center
-        end: '+=60%', // Enough distance to read the reveal without holding the page for a full screen
+        end: '+=100%', // Room to read the whole reveal
         scrub: 0.3,
         onUpdate: (self) => {
           const progress = self.progress;
@@ -171,9 +173,23 @@ export default function Manifesto() {
   };
 
   return (
-    <section ref={sectionRef} className={styles.manifesto} id="manifesto" aria-label="What I believe">
+    <section ref={sectionRef} className={styles.manifesto} id="about">
       <div className={styles.container}>
         <div className={styles.inner}>
+          <div className={styles.logoRow}>
+            <h2 className={styles.wordmark}>
+              <TamilWord name="about" />
+              {about.title}
+            </h2>
+            <p className={styles.tagline}>
+              {about.tagline.map((line, i) => (
+                <span key={i}>
+                  {line}
+                  {i < about.tagline.length - 1 && <br />}
+                </span>
+              ))}
+            </p>
+          </div>
           <div ref={wordsRef} className={styles.textBlock}>
             {words.map((word, index) => {
               if (word === '\n') {
