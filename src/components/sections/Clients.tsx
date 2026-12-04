@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import styles from './Clients.module.css';
-import { clientSectors, testimonials } from '@/lib/data';
+import { testimonials } from '@/lib/data';
 import TamilWord from '@/components/ui/TamilWord';
 
 const CLIENTS = [
@@ -739,10 +739,6 @@ export default function Clients() {
                     );
                   })}
                 </span>
-
-                {clientSectors[client] && (
-                  <span className={styles.sector}>{clientSectors[client]}</span>
-                )}
 
                 <svg className={styles.stringSvg} aria-hidden="true">
                   <path

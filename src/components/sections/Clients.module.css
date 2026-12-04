@@ -189,20 +189,6 @@
   }
 }
 
-/* ─── Sector label under each client name ─── */
-.sector {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: clamp(6px, 1vw, 14px);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--fg-dim);
-  pointer-events: none;
-}
-
 /* ─── Testimonials ─── */
 .testimonials {
   display: grid;

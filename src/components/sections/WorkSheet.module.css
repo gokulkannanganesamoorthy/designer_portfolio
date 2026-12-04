@@ -1,0 +1,345 @@
+/* ═══════════════════════════════════════════════════════════════
+   SELECTED WORK — drawing set
+   Register on the left, plates on the right. On wide screens the
+   section pins and the plates slide right to left as you scroll.
+   ═══════════════════════════════════════════════════════════════ */
+
+.wrap {
+  padding: 0 var(--page-pad) var(--space-xl);
+}
+
+.sheet {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  border-top: 1px solid var(--fg);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px);
+}
+
+.no {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+/* ─── Register ─── */
+.register {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.regHead,
+.regRow {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.regHead {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--fg);
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.regList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.regList li {
+  border-bottom: 1px solid var(--border);
+}
+
+.regRow {
+  width: 100%;
+  padding: 16px 0;
+  text-align: left;
+  color: var(--fg-dim);
+  cursor: pointer;
+  transition: color 0.4s var(--ease-expo);
+}
+
+.regName {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 1.5vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.regRow:hover,
+.regActive {
+  color: var(--fg);
+}
+
+.regActive .regName {
+  transform: translateX(8px);
+}
+
+/* ─── Title block ─── */
+.titleBlock {
+  display: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-top: auto;
+  border: 1px solid var(--fg);
+}
+
+.titleBlock > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.titleBlock > div + div {
+  border-left: 1px solid var(--fg);
+}
+
+.titleBlock span {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+/* ─── Plates ─── */
+.viewport {
+  min-width: 0;
+}
+
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(48px, 8vw, 96px);
+  will-change: transform;
+}
+
+.plateSheet {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.plateHead {
+  display: flex;
+  align-items: last baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 0 12px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.75rem);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.plate {
+  position: relative;
+  display: block;
+  padding: 14px;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
+  transition: scale 1.1s var(--ease-expo);
+}
+
+.plate:hover img {
+  scale: 1.015;
+}
+
+/* Crop marks at the plate's corners */
+.mark {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--fg);
+  border-style: solid;
+  border-width: 0;
+}
+
+.tl { top: 0; left: 0; border-top-width: 1px; border-left-width: 1px; }
+.tr { top: 0; right: 0; border-top-width: 1px; border-right-width: 1px; }
+.bl { bottom: 0; left: 0; border-bottom-width: 1px; border-left-width: 1px; }
+.br { bottom: 0; right: 0; border-bottom-width: 1px; border-right-width: 1px; }
+
+/* Dimension line: |—— label ——| */
+.dimension {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 14px 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-dim);
+}
+
+.dimLine {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+}
+
+.dimLine:first-child::before,
+.dimLine:last-child::after {
+  content: '';
+  position: absolute;
+  top: -5px;
+  width: 1px;
+  height: 11px;
+  background: currentColor;
+}
+
+.dimLine:first-child::before { left: 0; }
+.dimLine:last-child::after { right: 0; }
+
+.notes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 20px 14px 0;
+}
+
+.brief {
+  margin: 0;
+  max-width: 46ch;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.1vw, 1.1rem);
+  line-height: 1.55;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.outcome {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+}
+
+.live {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  background: linear-gradient(currentColor, currentColor) left bottom / 100% 1px no-repeat;
+  transition: background-size 0.5s var(--ease-expo);
+}
+
+.live:hover {
+  background-size: 35% 1px;
+}
+
+/* ─── Wide screens: register beside the plates ─── */
+@media (min-width: 900px) {
+  .sheet {
+    grid-template-columns: minmax(220px, 3fr) minmax(0, 9fr);
+  }
+
+  .register {
+    position: sticky;
+    top: clamp(84px, 11vh, 112px);
+    align-self: start;
+  }
+
+  .titleBlock {
+    display: grid;
+    margin-top: 32px;
+  }
+
+  .notes {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: clamp(24px, 4vw, 64px);
+  }
+
+  .meta {
+    align-items: flex-end;
+    text-align: right;
+  }
+}
+
+/* ─── Wide screens with motion: pinned, plates slide sideways ───
+   Decided by CSS (not React state) so the pin measures the right height. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .wrap {
+    height: 100svh;
+    padding-top: clamp(84px, 11vh, 112px);
+    padding-bottom: clamp(24px, 4vh, 48px);
+    box-sizing: border-box;
+  }
+
+  .sheet {
+    height: 100%;
+  }
+
+  .register {
+    position: static;
+    height: 100%;
+  }
+
+  .titleBlock {
+    margin-top: auto;
+  }
+
+  .viewport {
+    height: 100%;
+    overflow: hidden;
+    border-left: 1px solid var(--border);
+  }
+
+  .track {
+    flex-direction: row;
+    gap: 0;
+    height: 100%;
+  }
+
+  .plateSheet {
+    flex: 0 0 100%;
+    height: 100%;
+    padding-left: clamp(24px, 3vw, 48px);
+    box-sizing: border-box;
+  }
+
+  .plate {
+    flex: 1;
+    min-height: 0;
+  }
+
+  .plate img {
+    height: 100%;
+    aspect-ratio: auto;
+  }
+}

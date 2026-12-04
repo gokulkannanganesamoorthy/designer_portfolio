@@ -1,0 +1,184 @@
+/* ═══════════════════════════════════════════════════════════════
+   SELECTED WORK — full-screen cards
+   One project per screen. Wide screens: pinned, cards slide in
+   from the right. Phones: cards stack, sliding up over the last.
+   Cards always stay full screen.
+   ═══════════════════════════════════════════════════════════════ */
+
+.stack {
+  position: relative;
+}
+
+.card {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+}
+
+.inner {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.4vh, 28px);
+  padding: clamp(84px, 11vh, 112px) var(--page-pad) clamp(28px, 5vh, 56px);
+  box-sizing: border-box;
+  background: #fff;
+  color: #0a0a0a;
+}
+
+.media {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: block;
+  overflow: hidden;
+  border: 1px solid #0a0a0a;
+  border-radius: 4px;
+  background: #f2f2f2;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: scale 1.4s var(--ease-expo);
+}
+
+@media (hover: hover) {
+  .media:hover .image {
+    scale: 1.03;
+  }
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.55);
+}
+
+.bottom {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  /* Title, brief and link share one bottom line */
+  align-items: last baseline;
+  gap: clamp(24px, 4vw, 64px);
+}
+
+.story {
+  justify-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(3rem, min(9vw, 15vh), 9.5rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.88;
+  white-space: nowrap;
+}
+
+.brief {
+  margin: 0;
+  max-width: 460px;
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 1.15vw, 1.15rem);
+  line-height: 1.55;
+  color: rgba(10, 10, 10, 0.72);
+}
+
+.outcome {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(10, 10, 10, 0.7);
+}
+
+.outcome {
+  color: #0a0a0a;
+}
+
+.visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1px solid #0a0a0a;
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  color: #0a0a0a;
+  white-space: nowrap;
+  transition: background 0.35s var(--ease-expo), color 0.35s var(--ease-expo), border-color 0.35s ease;
+}
+
+.visit svg {
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.visit:hover {
+  background: #0a0a0a;
+  color: #fff;
+  border-color: #0a0a0a;
+}
+
+.visit:hover svg {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 899px) {
+  .bottom {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 16px;
+  }
+
+  .visit {
+    justify-self: start;
+  }
+
+  .name {
+    white-space: normal;
+  }
+
+  .story {
+    justify-self: stretch;
+  }
+}
+
+/* Wide screens with motion: one pinned row of cards that slides sideways.
+   Decided here (not by React state) so the pin measures the right size. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .stack {
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+  }
+
+  .track {
+    display: flex;
+    height: 100%;
+    will-change: transform;
+  }
+
+  .card {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+  }
+}
