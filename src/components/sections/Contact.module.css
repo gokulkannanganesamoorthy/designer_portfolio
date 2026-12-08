@@ -112,10 +112,15 @@
 
 /* ─── Direct contact options ─── */
 .direct {
+  /* Stays readable and clickable above the fallen shapes */
+  position: relative;
+  z-index: 20;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
+  padding: 14px 28px 16px;
+  background: var(--bg);
   margin-top: calc(var(--space-lg) * -1);
   transition: opacity 0.3s ease;
 }

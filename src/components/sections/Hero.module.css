@@ -434,7 +434,6 @@
   grid-template-columns: max-content;
   perspective: 3em;
   margin-right: 0.01em;
-  transition: width 0.55s var(--ease-expo);
 }
 
 .flipFront,
@@ -445,7 +444,12 @@
   white-space: nowrap;
   backface-visibility: hidden;
   transform-origin: 50% 50% -0.5em;
-  transition: transform 0.9s var(--ease-expo), opacity 0.5s ease;
+  /* Only the face being shown takes up room, so the slot is always exactly
+     as wide as the visible spelling: no gap before "kul". */
+  max-width: 3em;
+  overflow: visible;
+  transition: transform 0.9s var(--ease-expo), opacity 0.5s ease,
+    max-width 0.6s var(--ease-expo);
 }
 
 .flipBack {
@@ -455,16 +459,19 @@
   letter-spacing: 0;
   transform: rotateX(-90deg);
   opacity: 0;
+  max-width: 0;
 }
 
 .flipped .flipFront {
   transform: rotateX(90deg);
   opacity: 0;
+  max-width: 0;
 }
 
 .flipped .flipBack {
   transform: none;
   opacity: 1;
+  max-width: 3em;
 }
 
 @media (prefers-reduced-motion: reduce) {

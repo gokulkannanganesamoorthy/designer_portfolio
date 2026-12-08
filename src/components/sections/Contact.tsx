@@ -5,6 +5,7 @@ import { gsap } from 'gsap';
 import { motion, AnimatePresence } from 'framer-motion';
 import styles from './Contact.module.css';
 import ContactForm from './ContactForm';
+import PhysicsShapes from './PhysicsShapes';
 import { profile } from '@/lib/data';
 import TamilWord from '@/components/ui/TamilWord';
 
@@ -407,6 +408,7 @@ export default function Contact() {
 
   return (
     <section ref={sectionRef} className={styles.contact} id="contact">
+      <PhysicsShapes />
       <div className={styles.container}>
         <TamilWord
           name="contact"

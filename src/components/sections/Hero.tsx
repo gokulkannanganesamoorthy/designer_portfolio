@@ -70,21 +70,6 @@ export default function Hero() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // The two spellings differ in width; the slot eases between them.
-  const flipFrontRef = useRef<HTMLSpanElement>(null);
-  const flipBackRef = useRef<HTMLSpanElement>(null);
-  const [flipWidths, setFlipWidths] = useState<[number, number] | null>(null);
-  useEffect(() => {
-    const measure = () => {
-      const f = flipFrontRef.current?.offsetWidth;
-      const b = flipBackRef.current?.offsetWidth;
-      if (f && b) setFlipWidths([f, b]);
-    };
-    measure();
-    document.fonts?.ready.then(measure);
-    window.addEventListener('resize', measure);
-    return () => window.removeEventListener('resize', measure);
-  }, [mounted, phase]);
   useEffect(() => {
     if (!arrowDocked) return;
     const on = setTimeout(() => setTamilShown(true), 900);
@@ -492,20 +477,14 @@ export default function Hero() {
                     className={`${styles.flip} ${
                       tamilShown ? styles.flipped : ''
                     }`}
-                    style={
-                      flipWidths
-                        ? { width: tamilShown ? flipWidths[1] : flipWidths[0] }
-                        : undefined
-                    }
                   >
-                    <span ref={flipFrontRef} className={styles.flipFront}>
+                    <span className={styles.flipFront}>
                       <span ref={gRef} className={styles.gLetter}>
                         {heroTamil.latin[0]}
                       </span>
                       {heroTamil.latin.slice(1)}
                     </span>
                     <span
-                      ref={flipBackRef}
                       className={styles.flipBack}
                       lang="ta"
                       aria-hidden="true"
